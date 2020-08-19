@@ -1,6 +1,7 @@
 ![](https://img.shields.io/static/v1?label=empresa&message=genommalab&color=blue)
 ![](https://img.shields.io/static/v1?label=updatedAt&message=19-08-2020&color=red)
 ![](https://img.shields.io/static/v1?label=tema&message=baseDeDatos&color=blue)
+![](https://img.shields.io/static/v1?label=solicitó&message=&color=yosafat)
 
 
 **Tabla:** Fact_Desplazamiento_SemanalPeru

@@ -1,4 +1,4 @@
-En este documento se muestran las credenciales de la bases de datos de supply chain para el area de BI.
+En este documento se muestran las credenciales de la bases de datos para el área de BI.
 
 La base de datos se encuentra alojada en AWS (Amazon Web Services) en el servicio de RDS (Relational Database Service)
 

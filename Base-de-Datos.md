@@ -1,4 +1,8 @@
- 
+![](https://img.shields.io/static/v1?label=empresa&message=genommalab&color=blue)
+![](https://img.shields.io/static/v1?label=updatedAt&message=19-08-2020&color=red)
+![](https://img.shields.io/static/v1?label=tema&message=baseDeDatos&color=blue)
+
+
 **Tabla:** Fact_Desplazamiento_SemanalPeru
 
 **Información que contiene la tabla y tipo de datos**
@@ -21,3 +25,6 @@
 - *ID_FactPeru* **INT AUTO_INCREMENT PRIMARY KEY**
 - *created_at* **TIMESTAMP DEFAULT CURRENT_TIMESTAMP**
 
+**Finalidad de la tabla** Se van a almacenar datos de facturación para su consulta por parte de los equipos de datos internos de Genomma lab, esto puede incluir pero no se limita a: Business Intelligence, Data Science y Finanzas.
+
+**Solicitó** Javier Yosafat Sandoval Rosales

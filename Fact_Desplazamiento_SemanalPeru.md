@@ -15,12 +15,12 @@
 - *SoutCantTrans* **int**
 - *SoutCantStaple* **int**
 - *SoutCantInv* **int**
-- *SoutMontoDesp* **int**
-- *SoutMontoExist* **int**
-- *SoutMontoCedis* **int**
-- *SoutMontoTrans* **int**
-- *SoutMontoStaple* **int**
-- *SoutMontoInv* **int**
+- *SoutMontoDesp* **float**
+- *SoutMontoExist* **float**
+- *SoutMontoCedis* **float**
+- *SoutMontoTrans* **float**
+- *SoutMontoStaple* **foat**
+- *SoutMontoInv* **float**
 - *SoutMontoCteDesp* **int**
 - *TmpID* **int**
 - *ID_FactPeru* **INT AUTO_INCREMENT PRIMARY KEY**

@@ -23,7 +23,7 @@
 - *SoutMontoInv* **float**
 - *SoutMontoCteDesp* **float**
 - *TmpID* **int**
-- *ID_FactGuatemala* **INT AUTO_INCREMENT PRIMARY KEY**
+- *ID_FactCol* **INT AUTO_INCREMENT PRIMARY KEY**
 - *created_at* **TIMESTAMP DEFAULT CURRENT_TIMESTAMP**
 
 **Finalidad de la tabla** Se van a almacenar datos de facturación para su consulta por parte de los equipos de datos internos de Genomma lab, esto puede incluir pero no se limita a: Business Intelligence, Data Science y Finanzas.

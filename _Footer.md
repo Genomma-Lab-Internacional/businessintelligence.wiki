@@ -1,0 +1,1 @@
+Necesitamos que se cree "x" feature para la visualizacion de QS

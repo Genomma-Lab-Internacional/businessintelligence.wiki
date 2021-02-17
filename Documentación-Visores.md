@@ -20,3 +20,10 @@
   - j=Semana actual año anterior - 52
   - m=Semana actual año anterior
 
+
+
+## Qliksense Dashboard SOutInternational
+
+ ### Formulas
+
+

@@ -59,3 +59,48 @@
   - ultimaFecha-1 = `año-(numeroSemana-1)`
 
 #### Semana `{numeroSemana}` vs SW LY
+
+
+### Tendencia L52W
+```
+(((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoActual'...'ultimaSemanaAñoActual-52'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}[2017-2020.SellOut_DLS_NETO]))
+/
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-52'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO])))
+-
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-52'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO]))
+```
+
+### Tendencia L26W
+```
+(((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoActual'...'ultimaSemanaAñoActual-26'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}[2017-2020.SellOut_DLS_NETO]))
+/
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-26'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO])))
+-
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-26'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO]))
+```
+
+### Tendencia L13W
+```
+(((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoActual'...'ultimaSemanaAñoActual-13'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}[2017-2020.SellOut_DLS_NETO]))
+/
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-13'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO])))
+-
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-13'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO]))
+```
+
+### Tendencia L4W
+```
+(((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoActual'...'ultimaSemanaAñoActual-4'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}[2017-2020.SellOut_DLS_NETO]))
+/
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-4'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO])))
+-
+((sum({<[2017-2020.Año-Sem]={'ultimaSemanaAñoAnterior'...'ultimaSemanaAñoAnterior-4'},[2017-2020.Tipo Venta]={'Distribuidor','VENTA DIRECTA','DISTRIBUIDOR'}>}
+[2017-2020.SellOut_DLS_NETO]))
+```

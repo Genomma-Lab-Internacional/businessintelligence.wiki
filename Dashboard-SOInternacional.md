@@ -15,6 +15,31 @@
   - SOInternationalUSA (SOUSA.xlsx) **SellOut
   - SOInternationalMexicoRAW (SOutCadenaSemanal.csv) **SellOut
   - SOInternationalGRPCARICAM (GRPs_CARICAM_2020_2021.xlsx) **GRP
+- Schema de las tablas de SOInternacional{#nombrePais}:
+  - Pais,
+  - "Año-Sem",
+  - APPLYMAP('#SemanaAnioMapping',[Año-Sem]) as #SemanaAnio,
+  - Año,
+  - Mes,
+  - Semana,
+  - APPLYMAP( 'Tipo VentaMapping', [Tipo Venta]) AS [Tipo Venta],
+  - CADENA,
+  - MrcOpNombre,
+  - "AgpPautaNombre - CAM",
+  - "ProPstNombre - CAM",
+  - ProPstCodBarras,
+  - Activo,
+  - SellOut_UND_NETO AS UND,
+  - SellOut_DLS_NETO AS DLS,
+  - SellOutDist_LOCAL AS ML,
+  - "GRP'S",
+  - Tipo,
+  - APPLYMAP( 'CATEGORIA STD1Mapping', [CATEGORIA STD1]) AS [CATEGORIA STD1],
+  - MakeWeekDate([Año],[Semana]) as [FULLDATE],
+  - If(MATCH([Mes],1,2,3,4),'Q1',If(MATCH([Mes],5,6,7,8),'Q2',If(MATCH([Mes],9,10,11,12),'Q3','N/A'))) as [Q's],
+    If(MATCH([Mes],1,2,3),'T1',If(MATCH([Mes],4,5,6),'T2',If(MATCH([Mes],7,8,9),'T3',If(MATCH([Mes],10,11,12),'T4','N/A')))) as [T's],
+  - Date(Date#(If(MATCH([Mes],1,2,3),1,If(MATCH([Mes],4,5,6),2,If(MATCH([Mes],7,8,9),3,If(MATCH([Mes],10,11,12),4,'N/A')))) & '-' & 1 & '-' &[Año],'MM-D-YYYY'),'M-D-YYYY') as [Año-T's],
+  - Pais&MrcOpNombre&[AgpPautaNombre - CAM]&[Año-Sem]&[Tipo Venta] as ID_GRPS
 
 ## Script
 El script se compone de 4 secciones:

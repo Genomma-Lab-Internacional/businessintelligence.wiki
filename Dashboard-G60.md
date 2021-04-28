@@ -80,7 +80,7 @@
 - g60BBMexicoConstanteG60Mapping; Relación de tipos de cambio con mes y año
 - g60BBMexicoConstanteRealMapping; Relación de tipos de cambio con mes y año
 
-
+## Schemas
 - Schema para g60:
   - **APPLYMAP**('g60PaisesMapping',*Pais*) **AS** *Pais*,
   - *"Real/G60"*,
@@ -99,11 +99,38 @@
   - **if(**Match**(*"Real/G60"*,'Real'),*"Días de Inventario"*,null()) **as** *"Días de InventarioReal"*,
   - **if(**Match**(*"Real/G60"*,'G60'),*"Días de Inventario"*,null()) **as** *"Días de InventarioG60"*
 
-- Schema para SellOut México:
+- Schema para BU:
+  - **APPLYMAP**('g60BUPaisesMapping',Pais) **as** PaisBU,
+  - *BU* **as** *BUBU*,
+  - *Mes* **as** *MesBU*,
+  - *Año* **as** *AñoBU*,
+  - *Año* & '-' & (**APPLYMAP**('g60BUDateMapping',Mes)) **as** *Año_MesBU*,
+  - **AutoNumber**(Año & '-' & APPLYMAP('g60BUDateMapping',Mes)) **as** *#Año_MesBU*,
+  - **APPLYMAP**('g60QsMapping',Mes) **as** *TrimestreBU*,
+  - 'ML' as *MonedaBU*,
+  - **if(**Match**(*"Real/G60"*,'Real'),*"Ventas Netas"*,null()) **as** *"Ventas NetasBUReal"*,
+  - **if(**Match**(*"Real/G60"*,'G60'),*"Ventas Netas"*,null()) **as** *"Ventas NetasBUG60"*,
+  - **if(**Match**(*"Real/G60"*,'Real'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónBUReal"*,
+  - **if(**Match**(*"Real/G60"*,'G60'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónBUG60"*
 
-
-- Schema para las tablas de GRP's:
-
+- Schema para BB:
+  - {NombrePais} **as** *PAIS*,
+  - **APPLYMAP**('g60BBDateMapping',MES) **as** *MES*,
+  - **APPLYMAP**('g60QsMapping',**APPLYMAP**('g60BBDateMapping',*MES*)) **as** *TRIMESTRE*,
+  - *AÑO*,
+  - **AutoNumber**(*AÑO* & '-' & **APPLYMAP**('g60BBDateMapping',*MES*)) **as** *#AÑO_MES*,
+  - **num**(**Date#**(**APPLYMAP**('g60BUDateMapping',*MES*) & '/1/' & *AÑO*,'MM/D/YYYY')) **as** *[#numFecha]*,
+  - **APPLYMAP**('g60BBNegocioMapping',*NEGOCIO*) **as** *NEGOCIO*,
+  - **APPLYMAP**('g60BBTipoBBMapping',*"TIPO BB"*) **as** *"TIPO BB"*,
+  - **APPLYMAP**('g60BBMarcaMapping',*MARCA*) **as** "MARCA",
+  - *"SELL IN"* / **APPLYMAP**('g60BBColombiaCorrienteG60Mapping',**APPLYMAP**('g60BBDateMapping',MES)&AÑO) **as** *TCCorriente*,
+  - *"SELL IN"* / **APPLYMAP**('g60BBColombiaConstanteG60Mapping',**APPLYMAP**('g60BBDateMapping',MES)&AÑO) **as** *TCConstante*,
+  - *"SELL IN"* / **APPLYMAP**('g60BBColombiaCorrienteG60Mapping',**APPLYMAP**('g60BBDateMapping',MES)&AÑO) * **APPLYMAP**('g60BBMexicoCorrienteG60Mapping',**APPLYMAP**('g60BBDateMapping',MES)&AÑO) **as** *TCCorrienteMXP*,
+  - *"SELL IN"* / **APPLYMAP**('g60BBColombiaConstanteG60Mapping',**APPLYMAP**('g60BBDateMapping',MES)&AÑO) * **APPLYMAP**('g60BBMexicoConstanteG60Mapping',**APPLYMAP**('g60BBDateMapping',MES)&AÑO) **as** *TCConstanteMXP*,
+  - *"SELL IN"*,
+  - **APPLYMAP**('g60BBBUDateMapping',*BU*) **as** *BU*,
+  - **APPLYMAP**('g60BBSubMarcaMapping',*SUBMARCA*) **as** *SUBMARCA*,
+  - {Real o G60} as *[REAL/G60]*
 
 ## Script
 - El script se compone de 6 secciones:

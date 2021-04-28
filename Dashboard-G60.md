@@ -184,8 +184,14 @@
   - Sell In YTD 2021
   - Sell In YTD 2021 vs Plan 2021
 - Sell In Base
-  - Margen de Gestion 2021
-  - Margen de Gestion YTD vs Plan 2021
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021
 - Sell In BB
-  - Días Inventario {trimestre} 2021
-  - Días Inventario 2021 vs Plan 2021
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021
+- Sell In Comercial
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021
+- Sell In Innovación
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021

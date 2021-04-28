@@ -284,3 +284,13 @@ El script se compone de 4 secciones:
   - **SW LY LW - 2021**; Misma formula que Tabla Categorías, se modifica filtro `[Tipo Venta]={'Retail'}`
   - **Q Act vs YP LW - 2021**; Misma formula que Tabla Categorías, se modifica filtro `[Tipo Venta]={'Retail'}`
   - **Q vs Q Mov Prev LW - 2021**;​ Misma formula que Tabla Categorías, se modifica filtro `[Tipo Venta]={'Retail'}`
+
+## KPI
+ - SOut LW
+ - LW vs LW-1
+ - LW vs L4W AVG
+ - LW vs SW LY
+ - L4W vs L4W LY
+ - 2021 vs YTD 2020
+ - Q vs Q MovPrev
+ - Q Act vs YP

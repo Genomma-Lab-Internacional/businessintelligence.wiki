@@ -1,3 +1,7 @@
+![](https://img.shields.io/static/v1?label=version&message=1.0&color=blue)
+![](https://img.shields.io/static/v1?label=dashaboard&message=SOut_Internacional&color=red)
+![](https://img.shields.io/static/v1?label=area&message=InteligenciaArficial&color=green)
+![](https://img.shields.io/static/v1?label=fechaUltimaActualizacion&message=28042021&color=orange)
 
 ## Conexiones
 

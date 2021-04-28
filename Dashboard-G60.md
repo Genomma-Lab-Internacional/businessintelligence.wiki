@@ -81,10 +81,36 @@
 - g60BBMexicoConstanteRealMapping; Relación de tipos de cambio con mes y año
 
 
-- Schema para SellOut de los países (excepto México), SOInternacional{#nombrePais}:
-
+- Schema para g60:
+  - **APPLYMAP**('g60PaisesMapping',*Pais*) **AS** *Pais*,
+  - *"Real/G60"*,
+  - **APPLYMAP**('g60BBDateMapping',*Mes*) **as** *Mes*,
+  - *Año*,
+  - *Año* & '-' & (**APPLYMAP**('g60DateMapping',*Mes*)) **as** *Año_Mes*,
+  - **AutoNumber**(*Año* & '-' & **APPLYMAP**('g60DateMapping',Mes)) **as** *#Año_Mes*,
+  - **APPLYMAP**('g60QsMapping',*Mes*) as *Trimestre*,
+  - *Moneda*,
+  - **if**(**Match**(*"Real/G60"*,'Real'),*"Ventas Netas"*,null()) **as** *"Ventas NetasReal"*,
+  - **if(**Match**(*"Real/G60"*,'G60'),*"Ventas Netas"*,null()) as "Ventas NetasG60",
+  - **if(**Match**(*"Real/G60"*,'Real'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónReal"*,
+  - **if(**Match**(*"Real/G60"*,'G60'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónG60"*,
+  - **if(**Match**(*"Real/G60"*,'Real'),*"Días de Cartera"*,null()) **as** *"Días de CarteraReal"*,
+  - **if(**Match**(*"Real/G60"*,'G60'),*"Días de Cartera"*,null()) **as** *"Días de CarteraG60"*,
+  - **if(**Match**(*"Real/G60"*,'Real'),*"Días de Inventario"*,null()) **as** *"Días de InventarioReal"*,
+  - **if(**Match**(*"Real/G60"*,'G60'),*"Días de Inventario"*,null()) **as** *"Días de InventarioG60"*
 
 - Schema para SellOut México:
 
 
 - Schema para las tablas de GRP's:
+
+
+## Script
+- El script se compone de 6 secciones:
+  - Mapping (Estandarización y creación de relaciones entre columnas)
+  - Tables (Creación de la tabla corrienteORConstante; esta tabla sirve para seleccionar el tipo de cambio)
+  - g60
+  - g60BU
+  - BB
+  - TipoCambio
+

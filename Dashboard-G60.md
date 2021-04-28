@@ -141,3 +141,20 @@
   - BB
   - TipoCambio
 
+## Formulas
+
+### Scope Países
+
+#### KPI's
+- Sell In
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021
+  - YTD 2021 vs 2020
+- Margen de Gestión
+  - Margen de Gestion 2021
+  - Margen de Gestion YTD vs Plan 2021
+  - Margen de Gestión 2021 vs 2020
+- Cartera
+  - Días Cartera {mes} 2021
+  - Días Cartera 2021 vs Plan 2021
+  - Días Cartera 2021 vs 2020 

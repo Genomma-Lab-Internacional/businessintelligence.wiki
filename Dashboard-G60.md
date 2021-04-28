@@ -158,3 +158,34 @@
   - Días Cartera {mes} 2021
   - Días Cartera 2021 vs Plan 2021
   - Días Cartera 2021 vs 2020 
+- Inventario
+  - Días Inventario {mes} 2021
+  - Días Inventario 2021 vs Plan 2021
+  - Días Inventario 2021 vs 2020
+
+### Scope BU's
+
+#### KPI's
+- Sell In
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021
+  - YTD 2021 vs 2020
+- Margen de Gestión
+  - Margen de Gestion 2021
+  - Margen de Gestion YTD vs Plan 2021
+- Inventario
+  - Días Inventario {trimestre} 2021
+  - Días Inventario 2021 vs Plan 2021
+
+### Sell In BB
+
+#### KPI's
+- Sell In
+  - Sell In YTD 2021
+  - Sell In YTD 2021 vs Plan 2021
+- Sell In Base
+  - Margen de Gestion 2021
+  - Margen de Gestion YTD vs Plan 2021
+- Sell In BB
+  - Días Inventario {trimestre} 2021
+  - Días Inventario 2021 vs Plan 2021

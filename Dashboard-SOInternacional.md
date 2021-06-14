@@ -20,6 +20,7 @@
   - **SOInternationalPeru** (*SOPeru.xlsx*) **SellOut
   - **SOInternationalUSA** (*SOUSA.xlsx*) **SellOut
   - **SOInternationalMexicoRAW** (*SOutCadenaSemanal.csv*) **SellOut
+  - **SOInternationalMexicoNoMonitoreado** (*SOutCadenaSemanalNoMonitoreado.csv*) **SellOut
   - **SOInternationalGRPCARICAM** (*GRPs_CARICAM_2020_2021.xlsx*) **GRP
 
 - Schema para SellOut de los países (excepto México), SOInternacional{#nombrePais}:
@@ -78,6 +79,47 @@
   - *País*&*[Marca STD]*&*AgrupacionPauta*&**APPLYMAP**('HDSemanaAnioMapping',*SemGLI*)&**APPLYMAP**('Tipo VentaMapping',*Tipo*) as *IDGRPS*,
   - *GRPs*,
   - *Target*
+
+- Schema para SellOut México No Monitoreado:
+  - 'México' as Pais,
+  -  APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID) as "Año-Sem",
+  - APPLYMAP('#SemanaAnioMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)) as #SemanaAnio,
+  - APPLYMAP('semIDAnioMapping',SemID) as Año,
+  - APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)) as Mes,
+  - APPLYMAP('semIDSemanaMapping',SemID) as Semana,
+  - 'Distribuidor' as [Tipo Venta],
+  - APPLYMAP('cadIDCadenaNombreMapping',CadID) as CADENA,
+  - APPLYMAP('proPstIDMarcaNombreMapping',ProPstID) as MrcOpNombre,
+  - APPLYMAP('ProIDAgpPautaMapping',APPLYMAP('proPstIDProIDMapping',ProPstID)) as [AgpPautaNombre - CAM],
+  - 'X' as "ProPstNombre - CAM",
+  - 'X' as ProPstCodBarras,
+  - 'ACTIVO' as Activo,
+  - Unidades  AS UND,
+  - AVGL4WNeto * APPLYMAP('AñoMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)))  AS DLS,
+  - AVGL4WNeto  AS ML,
+  - APPLYMAP('proPstIDTipoEstNombreMapping',ProPstID) as Tipo,
+  - 'NO MONITOREADO' as Monitoreado,
+  - APPLYMAP('ProIDCategoriaSTD1Mapping',APPLYMAP('proPstIDProIDMapping',ProPstID)) as [CATEGORIA STD1],
+  - MakeWeekDate(APPLYMAP('semIDAnioMapping',SemID),APPLYMAP('semIDSemanaMapping',SemID)) as [FULLDATE],
+  - If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),1,2,3,4),'Q1',
+  If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),5,6,7,8),'Q2',
+    If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),9,10,11,12),'Q3','N/A'))) as [Q's],
+  - If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),1,2,3),'T1',
+   If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),4,5,6),'T2',
+    If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),7,8,9),'T3',
+    If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),10,11,12),'T4','N/A')))) as [T's],
+  - Date(Date#(If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),1,2,3),1,
+   If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),4,5,6),2,
+   If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),7,8,9),3,
+   If(MATCH(APPLYMAP('AñoSemanaMesMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID)),10,11,12),4,'N/A')))) & '-' & 1 & '-' &APPLYMAP('semIDAnioMapping',SemID),'MM-D-YYYY'),'M-D-YYYY') as [Año-T's],
+  -  
+'México'&APPLYMAP('ProIDAgpPautaMapping',APPLYMAP('proPstIDProIDMapping',ProPstID))&APPLYMAP('HDSemanaAnioMapping',APPLYMAP('semIDAnioMapping',SemID)&'-'&APPLYMAP('semIDSemanaMapping',SemID))&'Distribuidor' as IDGRPS
+
+- Schema para las tablas de GRP's:
+  - *País*&*[Marca STD]*&*AgrupacionPauta*&**APPLYMAP**('HDSemanaAnioMapping',*SemGLI*)&**APPLYMAP**('Tipo VentaMapping',*Tipo*) as *IDGRPS*,
+  - *GRPs*,
+  - *Target*
+
 
 ## Script
 El script se compone de 4 secciones:

@@ -62,8 +62,7 @@ Y corresponden a las URLs respectivamente.
   >* [May 2022],
   >* [May 2021] **AS ** Total,
   >* 'Ordering Plan' **AS** [type]
-     
-_Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año._
+             Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año.
 
 
 * Schema para **demandForecast** y **Plan KPI**   _*Sólo cambia el valor [Type]_
@@ -82,7 +81,7 @@ _Esquema de meses desde el mes y año corriente hasta el mes anterior al corrien
   > *  0 as Total,
   > *  'Demand Forecast' as [type] ó 'Plan KPI' as [type] (según sea el caso)
      
-_Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año._
+         Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año.
 
 
 * Schema para **projectedInventoryLevels** y **projectedInventoryLevelsKPI**   _*Sólo cambia el valor [Type]_
@@ -120,6 +119,44 @@ _Esquema de meses desde el mes y año corriente hasta el mes anterior al corrien
   > * "Safety stock" as [May 2022],
   > * 0 as Total,
   > * 'Safety Stock' as [type]
+
+* Schema para **stockout**
+  > * BU as sBU,
+  > * Marca as sMarca,
+  > * "Nal/Exp" as [sNal/Exp],
+  > * Comprador as sComprador,
+  > * "Item code" as [sItem code],
+  > * Description as sDescription,
+  > * Forecast as Jun2021Forecast,
+  > * Stokout as Jun2021Stockout,
+  > * Forecast - Stokout as Jun2021Restricta
+
+* Schema para **cumplimiento**
+  > * "Item code" as [consolidado-Item code],
+  > * Description as [cDescription],
+  > * BU as [cBU],
+  > * Marca as [cMarca],
+  > * "Nal/Exp" as [cNal/Exp],
+  > * "Comprador Streamline" as [cComprador Streamline],
+  > * "Mayo Streamline" as [cStreamline],
+  > *  Maquilador as [cMaquilador],
+  > * "03-may al 09-may" as [c-p-03-may al 09-may],
+  > * "10-may al 16-may" as [c-p-10-may al 16-may],
+  > * "17-may al 23-may" as [c-p-17-may al 23-may],
+  > * "24-may al 30-may" as [c-p-24-may al 30-may],
+  > * "03-may al 09-may"+"10-may al 16-may" + "17-may al 23-may" + "24-may al 30-may" as [cTotal Programa],
+  > * "03-may al 09-may1" as [c-e-03-may al 09-may],
+  > * "10-may al 16-may1" as [c-e-10-may al 16-may],
+  > * "17-may al 23-may1" as [c-e-17-may al 23-may],
+  > * "24-may al 30-may1" as [c-e-24-may al 30-may],
+  > * "03-may al 09-may1"+"10-may al 16-may1" + "17-may al 23-may1" + "24-may al 30-may1" as [cTotal Entradas],
+  > * **if**("03-may al 09-may"+"10-may al 16-may"... **[cTotal Programa]** **>** "03-may al 09-may1"+"10-may al 16-may1"... **cTotal Entradas** , asigna **cTotal Entradas** ) AS **cReal vs Programa**  _(Resumido)_,
+  > * **if**("Mayo Streamline"**>** "03-may al 09-may1" + ... "c-e-10-may al 16-may" "c-e-17-may al 23-may" "c-e-24-may al 30-may","03-may al 09-may1" + ... "c-e-10-may al 16-may" "c-e-17-may al 23-may" "c-e-24-may al 30-may", "Mayo Streamline") as **cReal vs Streamline**  _(Resumido)_,
+  > * **if**("03-may al 09-may">"03-may al 09-may1","03-may al 09-may1","03-may al 09-may") as [**c-pe-03-may al 09-may**],
+  > * **if**("10-may al 16-may">"10-may al 16-may1","10-may al 16-may1","10-may al 16-may") as [**c-pe-10-may al 16-may**],
+  > * **if**("17-may al 23-may">"17-may al 23-may1","17-may al 23-may1","17-may al 23-may") as [**c-pe-17-may al 23-may**],
+  > * **if**("24-may al 30-may">"24-may al 30-may1","24-may al 30-may1","24-may al 30-may") as [**c-pe-24-may al 30-may**]
+
 
 
 ## Script

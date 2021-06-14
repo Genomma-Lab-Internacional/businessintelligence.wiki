@@ -62,7 +62,10 @@ Y corresponden a las URLs respectivamente.
   >* [May 2022],
   >* [May 2021] **AS ** Total,
   >* 'Ordering Plan' **AS** [type]
-             Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año.
+             
+
+
+         Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año.
 
 
 * Schema para **demandForecast** y **Plan KPI**   _*Sólo cambia el valor [Type]_

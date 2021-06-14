@@ -277,8 +277,8 @@
     - BB Innovación 2021
     - BB Innovación Plan 2021
 - Detalle BB
- - Ventas Plan 2021
- - Ventas 2021
- - % COGS
- - % Cumplimiento vs Plan 2021
- - COGS vs Plan / Real 2021
+  - Ventas Plan 2021
+  - Ventas 2021
+  - % COGS
+  - % Cumplimiento vs Plan 2021
+  - COGS vs Plan / Real 2021

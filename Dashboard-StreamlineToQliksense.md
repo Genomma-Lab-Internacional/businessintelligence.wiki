@@ -1,3 +1,8 @@
+![](https://img.shields.io/static/v1?label=version&message=1.0&color=blue)
+![](https://img.shields.io/static/v1?label=dashaboard&message=streamlineToQliksense(1)(1)(1)&color=red)
+![](https://img.shields.io/static/v1?label=area&message=InteligenciaArficial&color=green)
+![](https://img.shields.io/static/v1?label=fechaUltimaActualizacion&message=14062021&color=orange)
+
 ## Conexiones
 ***
 Las conexiones para este Dashboard se encuentran en AWS:
@@ -57,10 +62,11 @@ Y corresponden a las URLs respectivamente.
   >* [May 2022],
   >* [May 2021] **AS ** Total,
   >* 'Ordering Plan' **AS** [type]
-#### _Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año._
+     
+_Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año._
 
-* Schema para **demandForecast:**
-  > * 0 as [May 2021],
+
+* Schema para **demandForecast** y **Plan KPI**   _*Sólo cambia el valor [Type]_
   > * [Jun 20211] as [Jun 2021],
   > * [Jul 20211] as [Jul 2021],
   > * [Aug 20211] as [Aug 2021],
@@ -74,8 +80,46 @@ Y corresponden a las URLs respectivamente.
   > *  [Apr 20221] as [Apr 2022],
   > *  [May 20221] as [May 2022],
   > *  0 as Total,
-  > *  'Demand Forecast' as [type],
-####  _Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año._
+  > *  'Demand Forecast' as [type] ó 'Plan KPI' as [type] (según sea el caso)
+     
+_Esquema de meses desde el mes y año corriente hasta el mes anterior al corriente con proyección a 1 año._
+
+
+* Schema para **projectedInventoryLevels** y **projectedInventoryLevelsKPI**   _*Sólo cambia el valor [Type]_
+  > * "Item code",
+  > * "On hand" as [May 2021],
+  > * [Jun 20212] as [Jun 2021],
+  > * [Jul 20212] as [Jul 2021],
+  > * [Aug 20212] as [Aug 2021],
+  > *  [Sep 20212] as [Sep 2021],
+  > *  [Oct 20212] as [Oct 2021],
+  > *  [Nov 20212] as [Nov 2021],
+  > *  [Dec 20212] as [Dec 2021],
+  > *  [Jan 20222] as [Jan 2022],
+  > *  [Feb 20222] as [Feb 2022],
+  > *  [Mar 20222] as [Mar 2022],
+  > *  [Apr 20222] as [Apr 2022],
+  > *  [May 20222] as [May 2022],
+  > *  0 as Total,
+  > *  'Projected Inventory Levels' as [type] ó 'Projected Inventory Levels KPI' as [type] (según sea el caso)
+
+* Schema para **SafetyStock**
+  > * Item code],
+  > * "Safety stock" as [May 2021],
+  > * "Safety stock" as [Jun 2021],
+  > * "Safety stock" as [Jul 2021],
+  > * "Safety stock" as [Aug 2021],
+  > * "Safety stock" as [Sep 2021],
+  > * "Safety stock" as [Oct 2021],
+  > * "Safety stock" as [Nov 2021],
+  > * "Safety stock" as [Dec 2021],
+  > * "Safety stock" as [Jan 2022],
+  > * "Safety stock" as [Feb 2022],
+  > * "Safety stock" as [Mar 2022],
+  > * "Safety stock" as [Apr 2022],
+  > * "Safety stock" as [May 2022],
+  > * 0 as Total,
+  > * 'Safety Stock' as [type]
 
 
 ## Script

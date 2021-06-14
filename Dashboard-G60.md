@@ -23,7 +23,6 @@
   - **g60BB_CONOSUR** (*Building Blocks_2021 Cono Sur.xlsx*)
   - **g60TipoDeCambio** (*Tipos de Cambio.xlsx*)
   - **g60InventarioBU** (*Inventarios BU.xlsx*)
-  - **g60InventarioBU** (*Inventarios BU.xlsx*)
 
 
 ### Mapping

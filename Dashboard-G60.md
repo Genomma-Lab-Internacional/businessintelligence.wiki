@@ -16,12 +16,13 @@
   - **g60BB_PER** (*Building Blocks_2021 Peru.xlsx*)
   - **g60BB_ECU** (*Building Blocks_2021 Ecuador.xlsx*)
   - **g60BB_BRA** (*BR10_Building Blocks_022021.xlsx*)
-  - **g60BB_ARG** (*Building Blocks_2021 Argentina.xlsx	*)
+  - **g60BB_ARG** (*Building Blocks_2021 Argentina.xlsx*)
   - **g60BB_CA** (*Building Blocks_2021 CA.xlsx*)
   - **g60BB_USA** (*Building Blocks_2021 USA.xlsx*)
   - **g60BB_CHL** (*Building Blocks_2021 Chile.xlsx*)
   - **g60BB_CONOSUR** (*Building Blocks_2021 Cono Sur.xlsx*)
   - **g60TipoDeCambio** (*Tipos de Cambio.xlsx*)
+  - **g60InventarioBU** (*Inventarios BU.xlsx*)
   - **g60InventarioBU** (*Inventarios BU.xlsx*)
 
 
@@ -99,7 +100,7 @@
   - **if(**Match**(*"Real/G60"*,'Real'),*"Días de Inventario"*,null()) **as** *"Días de InventarioReal"*,
   - **if(**Match**(*"Real/G60"*,'G60'),*"Días de Inventario"*,null()) **as** *"Días de InventarioG60"*
 
-- Schema para BU:
+- Schema para g60BU:
   - **APPLYMAP**('g60BUPaisesMapping',Pais) **as** PaisBU,
   - *BU* **as** *BUBU*,
   - *Mes* **as** *MesBU*,
@@ -108,13 +109,16 @@
   - **AutoNumber**(Año & '-' & APPLYMAP('g60BUDateMapping',Mes)) **as** *#Año_MesBU*,
   - **APPLYMAP**('g60QsMapping',Mes) **as** *TrimestreBU*,
   - 'ML' as *MonedaBU*,
-  - **if(**Match**(*"Real/G60"*,'Real'),*"Ventas Netas"*,null()) **as** *"Ventas NetasBUReal"*,
-  - **if(**Match**(*"Real/G60"*,'G60'),*"Ventas Netas"*,null()) **as** *"Ventas NetasBUG60"*,
-  - **if(**Match**(*"Real/G60"*,'Real'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónBUReal"*,
-  - **if(**Match**(*"Real/G60"*,'G60'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónBUG60"*
+  - **if**(**Match**(*"Real/G60"*,'Real'),*"Ventas Netas"*,null()) **as** *"Ventas NetasBUReal"*,
+  
+**if**(**Match**(*"Real/G60"*,'G60'),*"Ventas Netas"*,null()) **as** *"Ventas NetasBUG60"*,
+
+**if**(**Match**(*"Real/G60"*,'Real'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónBUReal"*,
+
+**if**(**Match**(*"Real/G60"*,'G60'),*"Margen de Gestión"*,null()) **as** *"Margen de GestiónBUG60"*
 
 - Schema para BB:
-  - {NombrePais} **as** *PAIS*,
+  - {NombrePais} **as** *Pais*, 
   - **APPLYMAP**('g60BBDateMapping',MES) **as** *MES*,
   - **APPLYMAP**('g60QsMapping',**APPLYMAP**('g60BBDateMapping',*MES*)) **as** *TRIMESTRE*,
   - *AÑO*,
@@ -132,6 +136,8 @@
   - **APPLYMAP**('g60BBSubMarcaMapping',*SUBMARCA*) **as** *SUBMARCA*,
   - {Real o G60} as *[REAL/G60]*
 
+**NOTAS:** En el script de BB se cambio el nombre del campo *PAIS* a *Pais* para que pudieran hacer el **join** y amarrar el dato de COGS que solo se encuentra en los archivos de BB.
+
 ## Script
 - El script se compone de 6 secciones:
   - Mapping (Estandarización y creación de relaciones entre columnas)
@@ -139,20 +145,19 @@
   - g60
   - g60BU
   - BB
-  - TipoCambio
+  - TipoCambio (DEPRECATED)
 
 ## Formulas
 
 ### Scope Países
-
 #### KPI's
 - Sell In
   - Sell In YTD 2021
   - Sell In YTD 2021 vs Plan 2021
   - YTD 2021 vs 2020
 - Margen de Gestión
-  - Margen de Gestion 2021
-  - Margen de Gestion YTD vs Plan 2021
+  - Margen de Gestión 2021
+  - Margen de Gestión YTD vs Plan 2021
   - Margen de Gestión 2021 vs 2020
 - Cartera
   - Días Cartera {mes} 2021
@@ -162,23 +167,71 @@
   - Días Inventario {mes} 2021
   - Días Inventario 2021 vs Plan 2021
   - Días Inventario 2021 vs 2020
+- COGS
+  - COGS vs Sell In 2021
+#### Gráficas
+- Sell In Mes / Trimestre
+  - Variables:
+    - Ventas 2021
+    - Ventas 2020
+    - Plan 60 Año 2021
+- Margen de Gestión vs Mes / Trimestre
+  - Variables:
+    - Margen de Gestión 2021
+    - Margen de Gestión 2020
+    - Plan 60 Año 2021
+- Días Cartera vs Mes / Trimestre
+  - Variables:
+    - Días Cartera 2021
+    - Días Cartera 2020
+    - Plan 60 Año 2021
+- Días Inventario vs Mes / Trimestre
+  - Variables:
+    - Días Inventario 2021
+    - Días Inventario 2021 2020
+    - Plan 60 Año 2021
+
 
 ### Scope BU's
-
 #### KPI's
 - Sell In
   - Sell In YTD 2021
   - Sell In YTD 2021 vs Plan 2021
   - YTD 2021 vs 2020
 - Margen de Gestión
-  - Margen de Gestion 2021
-  - Margen de Gestion YTD vs Plan 2021
+  - Margen de Gestión 2021
+  - Margen de Gestión YTD vs Plan 2021
 - Inventario
   - Días Inventario {trimestre} 2021
   - Días Inventario 2021 vs Plan 2021
+#### Gráficas
+- Sell In vs Mes / Trimestre
+  - Variables:
+    - Ventas 2021
+    - Ventas 2020
+    - Plan 60 2021
+- Sell In vs País / BU
+  - Variables:
+    - Ventas 2021
+    - Ventas Netas Plan 2021; *es lo mismo que Plan 60 2021*
+- Margen de Gestión vs Mes / Trimestre
+  - Variables:
+    - Margen de Gestión 2021
+    - Plan 60 Año 2021 *es lo mismo que Plan 60 2021*
+- Margen de Gestión vs País
+  - Variables:
+    - Margen de Gestión 2021
+    - Plan 60 Año 2021 *es lo mismo que Plan 60 2021*
+- Inventario vs Trimestre
+  - Variables:
+    - Días Inventario 2021
+    - Plan 60 Año 2021 *es lo mismo que Plan 60 2021*
+- Inventario vs BU
+  - Variables:
+    - Días Inventario 2021
+    - Plan 60 Año 2021 *es lo mismo que Plan 60 2021*
 
-### Sell In BB
-
+### Sell In BB (COGS)
 #### KPI's
 - Sell In
   - Sell In YTD 2021
@@ -195,3 +248,37 @@
 - Sell In Innovación
   - Sell In YTD 2021
   - Sell In YTD 2021 vs Plan 2021
+- COGS
+  - COGS vs Sell In 2021
+#### Gráficas
+- Sell In vs Marca
+  - Variables:
+    - Ventas 2021
+    - Ventas Plan 2021
+    - COGS vs Sell In 2021
+- Sell In vs País
+  - Variables:
+    - Ventas 2021
+    - Ventas Plan 2021
+    - COGS vs Sell In 2021
+- Tendencia BB vs Mes / Trimestre
+  - Variables:
+    - BB 2021
+    - BB Plan 2021
+- Base & Building Block
+  - Variables:
+    - Ventas 2021
+- BB - Comercial
+  - Variables:
+    - BB Comercial 2021
+    - BB Comercial Plan 2021
+- BB - Innovación
+  - Variables:
+    - BB Innovación 2021
+    - BB Innovación Plan 2021
+- Detalle BB
+ - Ventas Plan 2021
+ - Ventas 2021
+ - % COGS
+ - % Cumplimiento vs Plan 2021
+ - COGS vs Plan / Real 2021

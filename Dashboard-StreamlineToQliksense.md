@@ -160,6 +160,67 @@ Y corresponden a las URLs respectivamente.
   > * **if**("17-may al 23-may">"17-may al 23-may1","17-may al 23-may1","17-may al 23-may") as [**c-pe-17-may al 23-may**],
   > * **if**("24-may al 30-may">"24-may al 30-may1","24-may al 30-may1","24-may al 30-may") as [**c-pe-24-may al 30-may**]
 
+* Schema para **materials-joinItemCodeMiscelanea **
+  > * Item code as materials-Item code,
+  > * [BU] as [mBU],
+  > * ApplyMap('MarcaMapping',[Marca]) as [mMarca],
+  > * Supplier as mSupplier,
+  > * "Nal/Exp" as "mNal/Exp",
+  > * Comprador as mComprador,
+  > * Forecast as Jun2021Forecast,
+  > * Stokout as Jun2021Stockout,
+  > * Forecast - Stokout as Jun2021Restricta
+  > * if([Jun 2021] * 0.85 > [Jun 20213],'Volúmen menor al solicitado',
+  > * if([Jun 2021] * 1.15 < [Jun 20213],'Volúmen mayor al solicitado',
+  > * 'Volúmen igual al solicitado')) as mValidacion,
+  > * "Compra Directa" as "mCompra Directa",
+  > * "On hand" as "mOn hand",
+  > * Description as mDescription,
+  > * "Days of supply" as "mDays of supply",
+  > * "To ship" as "mTo ship",
+  > * "To receive" as "mTo receive",
+  > * "Lead time, days" as "mLead time, days",
+  > * "SS periods" as "mSS periods",
+  > * "Min lot" as "mMin lot",
+  > * "Safety stock" as "mSafety stock",
+  > * Clasificacion as mClasificacion,
+  > * ABC as mABC,
+  > * Meses en OC as mMeses en OC
+
+* Schema para **materials-orderingPlan, materials-demandForecast, materials-projectedInventoryLevels, materials-planKPI, materials-projectedInventoryLevelsKPI **	 _*Sólo cambia el valor [Type]_
+    > * Item code as materials-Item code,
+    > * 0 as mMay 2021,
+    > * Jun 2021 as [mJun 2021],
+    > * Jul 2021 as [mJul 2021],
+    > * Aug 2021 as [mAug 2021],
+    > * Sep 2021 as [mSep 2021],
+    > * Oct 2021 as [mOct 2021],
+    > * Nov 2021 as [mNov 2021],
+    > * Dec 2021 as [mDec 2021],
+    > * Jan 2022 as [mJan 2022],
+    > * Feb 2022 as [mFeb 2022],
+    > * Mar 2022 as [mMar 2022],
+    > * Apr 2022 as [mApr 2022],
+    > * May 2022 as [mMay 2022],
+    > *  May 2021 as mTotal,
+    > * Ordering Plan as [mtype], 'Demand Forecast' as [mtype], 'Plan KPI' as [mtype] ó 'Projected Inventory Levels' as [mtype], 'Projected Inventory Levels KPI' as [mtype], (según sea el caso)
+
+* Schema para **materials-safetyStock **
+    > * [Item code] as [materials-Item code],
+    > * "Safety stock" as [mMay 2021],
+    > * "Safety stock" as [mJun 2021],
+    > * "Safetystock" as [mJul 2021],
+    > * "Safety stock" as [mAug 2021],
+    > * "Safety stock" as [mSep 2021],
+    > * "Safety stock" as [mOct 2021],
+    > * "Safety stock" as [mNov 2021],
+    > * "Safety stock" as [mDec 2021],
+    > * "Safety stock" as [mJan 2022],
+    > * "Safety stock" as [mFeb 2022],
+    > * "Safety stock" as [mMar 2022],
+    > * "Safety stock" as [mApr 2022],
+    > * "Safety stock"  as [mMay 2022],
+    > * "May 2021" as mTotal,
 
 
 ## Script
